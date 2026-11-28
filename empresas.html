@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<meta name="robots" content="noindex,nofollow,noarchive"><title>OLYMPO | Orçamento para empresas</title>
+<style>
+:root{--bg:#080808;--panel:#111;--panel2:#171717;--line:#303030;--text:#f5f5f5;--muted:#999;--accent:#fff;--silver:#c9c9c9;--green:#f5f5f5;--danger:#ff9b9b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{width:min(900px,calc(100% - 32px));margin:34px auto 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:34px;padding-bottom:20px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:15px}.brand img{display:block;width:170px;height:auto;max-height:72px;object-fit:contain}.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;font-weight:700}.hero{margin-bottom:26px}.hero h1{font-size:clamp(29px,5vw,42px);line-height:1.05;letter-spacing:-.045em;margin:9px 0}.hero p{color:var(--muted);margin:0 0 24px}.panel,.print-card,.result{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:21px;margin-bottom:15px;box-shadow:0 12px 35px #0003}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.section-head h2,.print-title{font-size:15px;margin:0;font-weight:750;letter-spacing:.01em}.muted{color:var(--muted);font-size:12px}.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.field{min-width:0}.field label{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--silver);margin-bottom:8px;font-weight:650}.field input[type=number],.field input[type=text],.field select{width:100%;background:#080808;border:1px solid #383838;border-radius:8px;padding:11px 12px;color:var(--text);font:inherit;outline:none}.field input:focus,.field select:focus{border-color:#aaa;box-shadow:0 0 0 3px #ffffff12}input[type=range]{width:100%;accent-color:#eee;cursor:pointer}.range-line{display:flex;align-items:center;gap:12px}.range-line input{flex:1;min-width:0}.value-pill{min-width:66px;text-align:center;background:#242424;border:1px solid #444;border-radius:7px;padding:4px 8px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums}.btn{border:1px solid #4a4a4a;background:#1c1c1c;color:var(--text);border-radius:8px;padding:10px 14px;font:600 13px inherit;cursor:pointer;transition:.15s}.btn:hover{border-color:#aaa;background:#292929}.btn.primary{background:#f2f2f2;border:1px solid #f2f2f2;color:#080808;font-weight:800}.btn.primary:hover{background:#d7d7d7}.btn.danger{color:var(--danger);border-color:#633a3a;background:#211414}.btn.small{padding:7px 10px;font-size:11px}.print-list{display:grid;gap:13px}.print-card{margin:0;padding:17px;background:#0d0d0d}.print-card-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.print-number{color:#aaa;font-weight:800;font-size:10px;letter-spacing:.16em}.live-price{font-size:20px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}.print-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line)}.tag{display:inline-flex;padding:4px 8px;border-radius:5px;background:#202020;color:#ddd;font-size:10px;letter-spacing:.04em}.qty-row{display:flex;align-items:center;gap:12px}.qty-row input{max-width:190px}.result{position:sticky;bottom:12px;background:rgba(15,15,15,.97);backdrop-filter:blur(14px);border-color:#555}.result-grid{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}.total{font-size:clamp(32px,6vw,44px);line-height:1;color:#fff;font-weight:850;letter-spacing:-.05em;font-variant-numeric:tabular-nums}.unit{font-size:21px;font-weight:750;text-align:right;font-variant-numeric:tabular-nums}.note{font-size:11px;color:var(--muted);margin:13px 0 0}.error{color:var(--danger);font-size:12px;margin-top:8px;min-height:18px}.empty{padding:22px;text-align:center;border:1px dashed #444;border-radius:10px;color:var(--muted)}.footer{text-align:center;color:#777;font-size:10px;letter-spacing:.04em;margin-top:24px}.hidden{display:none!important}
+@media(max-width:620px){.wrap{width:min(100% - 20px,900px);margin:20px auto 38px}.panel,.result{padding:15px}.field-grid{grid-template-columns:1fr}.result-grid{grid-template-columns:1fr}.unit{text-align:left}.top{margin-bottom:25px}.brand img{width:145px}.print-card{padding:13px}.section-head{align-items:flex-start}}
+.export-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}.export-grid .btn{padding:8px 4px;font-size:12px;white-space:nowrap}.export-grid .btn:disabled{opacity:.6;cursor:wait}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div class="brand"><img src="logo.png" alt="OLYMPO Estamparia"></div>
+    <div class="eyebrow">Estamparia<br>Orçamento</div>
+  </header>
+  <section class="hero">
+    <div class="eyebrow">Atendimento empresarial</div>
+    <h1>Orçamento para empresas</h1>
+    <p>Configure as estampas do seu pedido e consulte uma estimativa para produção em quantidade.</p>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><h2>Quantidade do pedido</h2></div>
+    <div class="field">
+      <label for="quantity">Quantidade de peças</label>
+      <input id="quantity" type="number" min="1" step="1" value="100">
+      <div class="muted" id="quantityHint">Informe o número de peças do pedido.</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><h2>Estampas do pedido</h2><button class="btn primary" id="addPrint">＋ Adicionar estampa</button></div>
+    <div class="print-list" id="printList"></div>
+    <p class="note">Adicione cada estampa e informe suas dimensões, cores e tipo de tinta.</p>
+    <datalist id="placeOptions"><option value="Peito"><option value="Peito esquerdo"><option value="Peito direito"><option value="Costas"><option value="Manga esquerda"><option value="Manga direita"><option value="Barra"><option value="Gola / nuca"></datalist>
+  </section>
+
+  <section class="result" aria-live="polite">
+    <div class="eyebrow">Orçamento estimado</div>
+    <div class="result-grid">
+      <div><div class="total" id="grandTotal">R$ 0,00</div><div class="muted" id="quantityResult">em 100 peças</div></div>
+      <div><div class="eyebrow">Por peça</div><div class="unit" id="unitPrice">R$ 0,00</div></div>
+    </div>
+
+    <div class="error" id="errorMessage"></div>
+    <button class="btn primary" id="copyQuote" style="width:100%;margin-top:14px">Copiar orçamento</button>
+    <div class="export-grid">
+      <button class="btn" id="savePdf" title="Salvar orçamento em PDF" aria-label="Salvar orçamento em PDF">↓ PDF</button>
+      <button class="btn" id="savePng" title="Salvar orçamento como imagem PNG" aria-label="Salvar orçamento como imagem PNG">↓ Imagem</button>
+      <button class="btn" id="saveXlsx" title="Salvar orçamento em planilha" aria-label="Salvar orçamento em planilha">↓ Planilha</button>
+      <button class="btn" id="saveTxt" title="Salvar orçamento em texto" aria-label="Salvar orçamento em texto">↓ Texto</button>
+    </div>
+  </section>
+  <div class="footer">OLYMPO ESTAMPARIA · Área de orçamento empresarial · Valores estimados, sujeitos à confirmação.</div>
+</main>
+<script>
+/*
+  PARÂMETROS INTERNOS — ajuste aqui antes de publicar.
+  O código-fonte de um site estático é público; não inclua senhas ou dados confidenciais.
+*/
+const CONFIG = {
+  dailyScreens: 5,
+  recurringMonthly: { water: 110, electricity: 110, oil: 10, bleach: 4 },
+  monthlyDays: 30,
+  emulsion: { price: 77, screens: 35 },
+  paper: { packPrice: 50, sheetsPerPack: 250, averageSheetsPerScreen: 1.25 },
+  degreaser: { price: 30, screens: 100 },
+  // Adicional por peça e por estampa; não recebe desconto de combinação/volume.
+  inkSurcharge: { water: 0, plastisol: 0.50, highRelief: 1.00 },
+  // Adicional por cor extra, por peça e por estampa (a 1ª cor já está incluída no preço da estampa).
+  // Somado ao adicional de tinta; não recebe desconto de combinação/volume.
+  extraColorSurcharge: 0.50,
+  // Acréscimo por peça para pedidos pequenos (aplicado uma única vez por peça, não por estampa).
+  // Cada item: [quantidade máxima da faixa, acréscimo por peça]. Sem acréscimo a partir de 10 peças.
+  smallOrderFee: [[4,2.00],[9,1.00]],
+  // Preparação de telas cobrada abaixo desta quantidade; a partir dela, é absorvida.
+  setupAbsorbFromQuantity: 15,
+  // Curva de preço-base por maior dimensão (cm): pontos intermediários interpolados.
+  // A regra de estampa grande prevalece e garante piso de R$ 4,50.
+  priceAnchors: [[0,1.00],[5,1.00],[6,1.50],[10,1.50],[11,2.00],[12,2.50],[25,2.50],[29,4.50],[50,5.00]],
+  largePrintFloor: 4.50,
+  largePrintCeiling: 5.00,
+  // Desconto de preparação aplicado somente às telas adicionais.
+  screenDiscountByCount: { 2: 0.10, 3: 0.06, 4: 0.04, 5: 0.04, 6: 0.04 },
+  // Descontos por volume: aplicados ao valor-base das estampas, nunca à preparação de telas.
+  // Faixa atingida, sem interpolação. Item: [quantidade mínima, desconto].
+  quantityDiscounts: [
+    [1,0],[10,0],[25,.01],[50,.02],[100,.03],[250,.05],
+    [500,.07],[1000,.09],[3000,.12],[8000,.15]
+  ],
+  // Desconto individual de combinação por categoria.
+  comboDiscount: { small: 1/3, medium: .20, large: .20 }
+};
+
+const money = n => new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Number.isFinite(n)?n:0);
+const clamp = (n,min,max)=>Math.min(max,Math.max(min,n));
+const screenBaseCost = () => {
+  const recurringDaily = Object.values(CONFIG.recurringMonthly).reduce((a,b)=>a+b,0)/CONFIG.monthlyDays;
+  const materials = CONFIG.emulsion.price/CONFIG.emulsion.screens
+    + CONFIG.paper.packPrice/CONFIG.paper.sheetsPerPack*CONFIG.paper.averageSheetsPerScreen
+    + CONFIG.degreaser.price/CONFIG.degreaser.screens;
+  return materials + recurringDaily/CONFIG.dailyScreens;
+};
+function isLarge(w,h){ return (w<=19 && h>29) || (w>=20 && h>19); }
+function category(w,h){
+  if(isLarge(w,h)) return 'large';
+  const d=Math.max(w,h);
+  if(d<=10) return 'small';
+  return 'medium';
+}
+function interpolatePrice(d){
+  const a=CONFIG.priceAnchors;
+  if(d<=a[0][0]) return a[0][1];
+  for(let i=1;i<a.length;i++){
+    if(d<=a[i][0]){
+      const [x0,y0]=a[i-1], [x1,y1]=a[i];
+      return y0+(d-x0)*(y1-y0)/(x1-x0);
+    }
+  }
+  return a[a.length-1][1];
+}
+function basePrintPrice(w,h){
+  const d=Math.max(w,h);
+  let value=interpolatePrice(d);
+  if(isLarge(w,h)) value=clamp(Math.max(value,CONFIG.largePrintFloor),CONFIG.largePrintFloor,CONFIG.largePrintCeiling);
+  return value;
+}
+function inkExtra(ink){ return CONFIG.inkSurcharge[ink]||0; }
+function colorExtra(colors){ return Math.max(0,(Math.floor(Number(colors))||1)-1)*CONFIG.extraColorSurcharge; }
+function smallOrderFee(q){
+  for(const [maxQty,fee] of CONFIG.smallOrderFee){ if(q<=maxQty) return fee; }
+  return 0;
+}
+function setupAbsorbFrom(p){
+  // Preparação de telas: cobrada abaixo de 15 peças, para qualquer tinta e quantidade de cores.
+  return CONFIG.setupAbsorbFromQuantity;
+}
+function printBase(w,h,ink,colors){ return basePrintPrice(w,h)+inkExtra(ink)+colorExtra(colors); }
+function quantityDiscount(q){
+  // Desconto da faixa atingida, sem interpolação entre faixas.
+  let discount=0;
+  for(const [minQty,d] of CONFIG.quantityDiscounts){ if(q>=minQty) discount=d; }
+  return discount;
+}
+let prints=[], nextId=1, latestQuote='';
+let latestData=null;
+function addPrint(){
+  prints.push({id:nextId++,name:'',place:'',width:5,height:5,colors:1,ink:'water'});
+  render();
+}
+function render(){
+  const list=document.getElementById('printList');
+  list.innerHTML='';
+  if(!prints.length){list.innerHTML='<div class="empty">Nenhuma estampa adicionada. Clique em “Adicionar estampa” para começar.</div>';}
+  prints.forEach((p,index)=>{
+    const card=document.createElement('article');card.className='print-card';
+    card.innerHTML=`
+      <div class="print-card-top"><div><div class="print-number">ESTAMPA ${String(index+1).padStart(2,'0')}</div><div class="print-title">${escapeHtml(p.name.trim()||'Nova estampa')}</div></div><div class="live-price" id="price-${p.id}">${money(0)}</div></div>
+      <div class="field-grid">
+        <div class="field"><label>Nome da estampa <span class="muted">opcional</span></label><input type="text" data-id="${p.id}" data-key="name" maxlength="45" placeholder="Ex.: Peito, costas..." value="${escapeAttr(p.name)}"></div>
+        <div class="field"><label>Quantidade de cores</label><input type="number" min="1" max="12" step="1" data-id="${p.id}" data-key="colors" value="${p.colors}"></div>
+        <div class="field"><label>Largura <span class="value-pill" id="wval-${p.id}">${p.width} cm</span></label><div class="range-line"><input type="range" min="0" max="29" step="1" data-id="${p.id}" data-key="width" value="${p.width}"></div></div>
+        <div class="field"><label>Altura <span class="value-pill" id="hval-${p.id}">${p.height} cm</span></label><div class="range-line"><input type="range" min="0" max="50" step="1" data-id="${p.id}" data-key="height" value="${p.height}"></div></div>
+        <div class="field"><label>Tipo de tinta</label><select data-id="${p.id}" data-key="ink"><option value="water" ${p.ink==='water'?'selected':''}>Base d'água</option><option value="plastisol" ${p.ink==='plastisol'?'selected':''}>Plastisol</option><option value="highRelief" ${p.ink==='highRelief'?'selected':''}>Alto relevo</option></select></div>
+        <div class="field"><label>Local da estampa <span class="muted">opcional</span></label><input type="text" list="placeOptions" data-id="${p.id}" data-key="place" maxlength="40" placeholder="Ex.: Peito, costas, manga..." value="${escapeAttr(p.place||'')}"></div>
+      </div>
+      <div class="print-meta"><span class="tag" id="class-${p.id}">Pequena</span><div><button class="btn small" data-action="reset" data-id="${p.id}">Resetar medidas</button> <button class="btn small danger" data-action="delete" data-id="${p.id}">Apagar</button></div></div>`;
+    list.appendChild(card);
+  });
+  calculate();
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function escapeAttr(s){return escapeHtml(s);}
+function updatePrint(id,key,value){
+  const p=prints.find(x=>x.id===id);if(!p)return;
+  if(key==='name')p.name=value;
+  else if(key==='place')p.place=value;
+  else if(key==='ink')p.ink=value;
+  else if(key==='colors')p.colors=clamp(Math.floor(Number(value)||1),1,12);
+  else if(key==='width')p.width=clamp(Math.round(Number(value)||0),0,29);
+  else if(key==='height')p.height=clamp(Math.round(Number(value)||0),0,50);
+  if(key==='name'){
+    const title=document.querySelector(`#printList .print-card [data-id="${id}"][data-key="name"]`);
+    const card=title?.closest('.print-card');if(card)card.querySelector('.print-title').textContent=p.name.trim()||'Nova estampa';
+  }
+  if(key==='width')document.getElementById(`wval-${id}`).textContent=p.width+' cm';
+  if(key==='height')document.getElementById(`hval-${id}`).textContent=p.height+' cm';
+  calculate();
+}
+function comboRates(p){
+  const c=category(p.width,p.height);
+  return CONFIG.comboDiscount[c]||0;
+}
+function calculate(){
+  const q=Math.max(1,Math.floor(Number(document.getElementById('quantity').value)||1));
+  const error=document.getElementById('errorMessage');
+  error.textContent='';
+  if(!prints.length){
+    document.getElementById('grandTotal').textContent=money(0);
+    document.getElementById('unitPrice').textContent=money(0);
+    document.getElementById('quantityResult').textContent=`em ${q} peças`;
+    latestData=null;
+    latestQuote='Adicione ao menos uma estampa para calcular o orçamento.';
+    return;
+  }
+  const screenCount=prints.reduce((sum,p)=>sum+p.colors,0);
+  const base=screenBaseCost();
+  const screenDiscount=CONFIG.screenDiscountByCount[screenCount]||0;
+  const setup=base+(screenCount-1)*base*(1-screenDiscount);
+  // Telas cobradas por estampa (regra única hoje: abaixo de 15 peças); rateio pelas cores de cada estampa.
+  const chargedScreens=prints.reduce((sum,p)=>q<setupAbsorbFrom(p)?sum+p.colors:sum,0);
+  const setupCharged=setup*chargedScreens/screenCount;
+
+  const rawBasePrint=prints.reduce((sum,p)=>sum+basePrintPrice(p.width,p.height),0);
+  const comboDiscount=prints.length>=2
+    ?prints.reduce((sum,p)=>sum+basePrintPrice(p.width,p.height)*comboRates(p),0):0;
+  const afterCombo=Math.max(0,rawBasePrint-comboDiscount);
+  const bulk=quantityDiscount(q);
+  const discountedBasePrint=afterCombo*(1-bulk);
+  // Acréscimos de tinta e de cores ficam fora dos descontos de combinação e de quantidade.
+  const inkAddOn=prints.reduce((sum,p)=>sum+inkExtra(p.ink),0);
+  const colorAddOn=prints.reduce((sum,p)=>sum+colorExtra(p.colors),0);
+  // Taxa de pedido pequeno: uma única vez por peça, sem desconto.
+  const orderFee=smallOrderFee(q);
+  const printPerPiece=discountedBasePrint+inkAddOn+colorAddOn+orderFee;
+  const total=setupCharged+printPerPiece*q;
+  const unit=total/q;
+  document.getElementById('grandTotal').textContent=money(total);
+  document.getElementById('unitPrice').textContent=money(unit);
+  document.getElementById('quantityResult').textContent=`em ${q.toLocaleString('pt-BR')} ${q===1?'peça':'peças'}`;
+  document.getElementById('quantityHint').textContent='O orçamento é atualizado automaticamente conforme as opções.';
+  prints.forEach(p=>{
+    const el=document.getElementById(`price-${p.id}`);
+    if(el)el.textContent=money(printBase(p.width,p.height,p.ink,p.colors));
+    const cl=document.getElementById(`class-${p.id}`);
+    if(cl)cl.textContent=({small:'Pequena',medium:'Média',large:'Grande'})[category(p.width,p.height)];
+  });
+  // Dados do orçamento por estampa (a soma das estampas é igual ao total do pedido).
+  const n=prints.length, cents=x=>Math.round(x*100)/100;
+  const items=prints.map((p,i)=>{
+    const b=basePrintPrice(p.width,p.height);
+    const rate=n>=2?comboRates(p):0;
+    const perPiece=b*(1-rate)*(1-bulk)+inkExtra(p.ink)+colorExtra(p.colors)+orderFee/n;
+    const setupShare=q<setupAbsorbFrom(p)?setup*p.colors/screenCount:0;
+    return {name:p.name.trim()||`Estampa ${i+1}`,qty:q,colors:p.colors,ink:INK_LABEL[p.ink],size:SIZE_LABEL[category(p.width,p.height)],place:(p.place||'').trim(),total:cents(setupShare+perPiece*q)};
+  });
+  const diff=cents(total)-cents(items.reduce((sum,it)=>sum+it.total,0));
+  items[items.length-1].total=cents(items[items.length-1].total+diff);
+  items.forEach(it=>{it.unit=it.total/q;});
+  latestData={q,total:cents(total),unit,items};
+}
+/* ============ ORÇAMENTO ESTRUTURADO E EXPORTAÇÃO ============ */
+const LOGO_DATA='data:image/png;base64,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';
+const LOGO_RATIO=91/296;
+const INK_LABEL={water:'Base d’água',plastisol:'Plastisol',highRelief:'Alto relevo'};
+const SIZE_LABEL={small:'Estampa pequena',medium:'Estampa média',large:'Estampa grande'};
+const plain=s=>String(s).replace(/\u00a0/g,' ');
+const todayBR=()=>new Date().toLocaleDateString('pt-BR');
+const isoToday=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+const fileBase=()=>`orcamento-olympo-${isoToday()}`;
+function snapshot(){return latestData?{...latestData,date:todayBR()}:null;}
+
+function buildQuoteText(d){
+  const L=['ORÇAMENTO OLYMPO ESTAMPARIA',`Data: ${d.date}`];
+  d.items.forEach((it,i)=>{
+    L.push('',`ESTAMPA ${i+1}`,
+      `Nome da estampa: ${it.name}`,
+      `Quantidade de peças: ${it.qty.toLocaleString('pt-BR')}`,
+      `Quantidade de cores: ${it.colors}`,
+      `Tinta usada: ${it.ink}`,
+      `Tamanho: ${it.size}`);
+    if(it.place)L.push(`Local da estampa: ${it.place}`);
+    L.push('',`Valor unitário: ${money(it.unit)}`,`Valor total da estampa: ${money(it.total)}`);
+  });
+  if(d.items.length>1)L.push('',`VALOR TOTAL DO CONJUNTO: ${money(d.total)}`);
+  L.push('',`Orçamento válido apenas para o dia de hoje (${d.date}).`);
+  return plain(L.join('\n'));
+}
+
+/* ---------- Layout compartilhado (PDF e PNG) ---------- */
+const QW=595,QH=842,QM=40;
+const THEME={bg:'#080808',card:'#121212',line:'#2e2e2e',text:'#f5f5f5',muted:'#9a9a9a',silver:'#c9c9c9',light:'#f2f2f2',dark:'#080808'};
+const HW=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+function textWidth(s,size,bold){
+  let w=0;for(const ch of plain(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'')){const c=ch.charCodeAt(0);w+=(c>=32&&c<=126)?HW[c-32]:556;}
+  return w/1000*size*(bold?1.06:1);
+}
+function fit(s,maxW,size,bold){
+  s=plain(s);if(textWidth(s,size,bold)<=maxW)return s;
+  while(s.length>1&&textWidth(s+'…',size,bold)>maxW)s=s.slice(0,-1);
+  return s.trimEnd()+'…';
+}
+function layoutQuote(d,paged){
+  const CW=QW-2*QM,PAD=18,pages=[];let cur,y;
+  const T=(x,yy,s,size,o={})=>cur.cmds.push({t:'text',x,y:yy,s:plain(s),size,bold:!!o.bold,color:o.color||THEME.text,align:o.align||'left'});
+  const R=(x,yy,w,h,fill,o={})=>cur.cmds.push({t:'rect',x,y:yy,w,h,fill,stroke:o.stroke||null,r:o.r||0});
+  const Ln=(x1,y1,x2,y2,color)=>cur.cmds.push({t:'line',x1,y1,x2,y2,color});
+  function newPage(first){
+    cur={cmds:[],h:QH};pages.push(cur);
+    cur.bg={t:'rect',x:0,y:0,w:QW,h:QH,fill:THEME.bg,stroke:null,r:0};cur.cmds.push(cur.bg);
+    const lw=first?140:90,ly=first?34:28;
+    cur.cmds.push({t:'img',x:QM,y:ly,w:lw,h:lw*LOGO_RATIO});
+    if(first){T(QW-QM,ly+16,'ORÇAMENTO',12,{bold:true,align:'right'});T(QW-QM,ly+33,d.date,10,{color:THEME.muted,align:'right'});}
+    else T(QW-QM,ly+18,`ORÇAMENTO · ${d.date}`,9,{color:THEME.muted,align:'right'});
+    y=ly+lw*LOGO_RATIO+(first?18:14);Ln(QM,y,QW-QM,y,THEME.line);y+=first?26:22;
+  }
+  const rowsOf=it=>{
+    const r=[['Quantidade de peças',it.qty.toLocaleString('pt-BR')],['Quantidade de cores',String(it.colors)],['Tinta usada',it.ink],['Tamanho',it.size]];
+    if(it.place)r.push(['Local da estampa',it.place]);return r;
+  };
+  const cardH=it=>147+(rowsOf(it).length-1)*17;
+  const tailH=(d.items.length>1?62+16:0)+60;
+  newPage(true);
+  d.items.forEach((it,i)=>{
+    const rows=rowsOf(it),H=cardH(it);
+    const need=H+(i===d.items.length-1?14+tailH:0);
+    if(paged&&y+need>QH-(i===d.items.length-1?24:44))newPage(false);
+    const y0=y;
+    R(QM,y0,CW,H,THEME.card,{stroke:THEME.line,r:8});
+    T(QM+PAD,y0+22,`ESTAMPA ${String(i+1).padStart(2,'0')}`,8,{bold:true,color:THEME.muted});
+    T(QM+PAD,y0+42,fit(it.name,CW-2*PAD,15,true),15,{bold:true});
+    Ln(QM+PAD,y0+52,QM+CW-PAD,y0+52,THEME.line);
+    let ry=y0+72;
+    rows.forEach(([lab,val])=>{T(QM+PAD,ry,lab,9.5,{color:THEME.muted});T(QM+PAD+150,ry,fit(val,CW-2*PAD-150,10.5,false),10.5);ry+=17;});
+    const sepY=ry-17+11;
+    Ln(QM+PAD,sepY,QM+CW-PAD,sepY,THEME.line);
+    T(QM+PAD,sepY+21,'Valor unitário',10,{color:THEME.muted});
+    T(QM+CW-PAD,sepY+21,money(it.unit),12,{bold:true,align:'right'});
+    T(QM+PAD,sepY+47,'Valor total da estampa',10.5,{bold:true});
+    T(QM+CW-PAD,sepY+49,money(it.total),17,{bold:true,align:'right'});
+    y=y0+H+14;
+  });
+  if(paged&&y+tailH>QH-24)newPage(false);
+  if(d.items.length>1){
+    R(QM,y,CW,62,THEME.light,{r:8});
+    T(QM+PAD,y+36,'VALOR TOTAL DO CONJUNTO',10.5,{bold:true,color:THEME.dark});
+    T(QM+CW-PAD,y+39,money(d.total),20,{bold:true,color:THEME.dark,align:'right'});
+    y+=62+16;
+  }
+  y+=4;Ln(QM,y,QW-QM,y,THEME.line);
+  T(QM,y+20,`Orçamento válido apenas para o dia de hoje (${d.date}).`,10,{bold:true,color:THEME.silver});
+  T(QM,y+36,'OLYMPO ESTAMPARIA',8,{color:THEME.muted});
+  y+=36+36;
+  if(!paged){const h=Math.ceil(y);cur.h=h;cur.bg.h=h;}
+  return pages;
+}
+
+/* ---------- Logo ---------- */
+let _logoP;
+function loadLogo(){return _logoP||(_logoP=new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=LOGO_DATA;}));}
+async function logoRaw(){
+  const img=await loadLogo();const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;
+  const x=c.getContext('2d');x.drawImage(img,0,0);const id=x.getImageData(0,0,c.width,c.height).data;
+  const n=c.width*c.height,rgb=new Uint8Array(n*3),a=new Uint8Array(n);
+  for(let i=0;i<n;i++){rgb[i*3]=id[i*4];rgb[i*3+1]=id[i*4+1];rgb[i*3+2]=id[i*4+2];a[i]=id[i*4+3];}
+  return {w:c.width,h:c.height,rgb,a};
+}
+
+/* ---------- PNG (canvas) ---------- */
+function rrPath(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+async function buildPng(d){
+  const logo=await loadLogo(),pg=layoutQuote(d,false)[0],S=2;
+  const cv=document.createElement('canvas');cv.width=QW*S;cv.height=Math.ceil(pg.h*S);
+  const c=cv.getContext('2d');
+  for(const m of pg.cmds){
+    if(m.t==='rect'){rrPath(c,m.x*S,m.y*S,m.w*S,m.h*S,m.r*S);c.fillStyle=m.fill;c.fill();if(m.stroke){c.strokeStyle=m.stroke;c.lineWidth=S*.8;c.stroke();}}
+    else if(m.t==='line'){c.strokeStyle=m.color;c.lineWidth=S*.8;c.beginPath();c.moveTo(m.x1*S,m.y1*S);c.lineTo(m.x2*S,m.y2*S);c.stroke();}
+    else if(m.t==='text'){c.font=`${m.bold?700:400} ${m.size*S}px Helvetica,Arial,sans-serif`;c.fillStyle=m.color;c.textAlign=m.align;c.textBaseline='alphabetic';c.fillText(m.s,m.x*S,m.y*S);}
+    else if(m.t==='img'){c.drawImage(logo,m.x*S,m.y*S,m.w*S,m.h*S);}
+  }
+  return new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error('png')),'image/png'));
+}
+
+/* ---------- PDF (escrito manualmente, sem bibliotecas) ---------- */
+function winAnsi(s){
+  const map={0x2019:0x92,0x2018:0x91,0x201C:0x93,0x201D:0x94,0x2013:0x96,0x2014:0x97,0x2022:0x95,0x2026:0x85,0x20AC:0x80};
+  let o='';for(const ch of plain(s)){const c=ch.codePointAt(0);o+=c<256?ch:String.fromCharCode(map[c]||63);}
+  return o.replace(/([\\()])/g,'\\$1');
+}
+const hexRgb=h=>[1,3,5].map(i=>(parseInt(h.slice(i,i+2),16)/255).toFixed(3)).join(' ');
+function pdfPageContent(pg){
+  const f=n=>(+n).toFixed(2);let o='';
+  for(const m of pg.cmds){
+    if(m.t==='rect'){
+      const x=m.x,w=m.w,h=m.h,yb=QH-(m.y+m.h),r=m.r,k=r*0.5523;
+      o+=`${hexRgb(m.fill)} rg\n`;if(m.stroke)o+=`${hexRgb(m.stroke)} RG 0.6 w\n`;
+      if(r>0)o+=`${f(x+r)} ${f(yb)} m ${f(x+w-r)} ${f(yb)} l ${f(x+w-r+k)} ${f(yb)} ${f(x+w)} ${f(yb+r-k)} ${f(x+w)} ${f(yb+r)} c ${f(x+w)} ${f(yb+h-r)} l ${f(x+w)} ${f(yb+h-r+k)} ${f(x+w-r+k)} ${f(yb+h)} ${f(x+w-r)} ${f(yb+h)} c ${f(x+r)} ${f(yb+h)} l ${f(x+r-k)} ${f(yb+h)} ${f(x)} ${f(yb+h-r+k)} ${f(x)} ${f(yb+h-r)} c ${f(x)} ${f(yb+r)} l ${f(x)} ${f(yb+r-k)} ${f(x+r-k)} ${f(yb)} ${f(x+r)} ${f(yb)} c h ${m.stroke?'B':'f'}\n`;
+      else o+=`${f(x)} ${f(yb)} ${f(w)} ${f(h)} re ${m.stroke?'B':'f'}\n`;
+    }else if(m.t==='line'){
+      o+=`${hexRgb(m.color)} RG 0.6 w ${f(m.x1)} ${f(QH-m.y1)} m ${f(m.x2)} ${f(QH-m.y2)} l S\n`;
+    }else if(m.t==='text'){
+      const w=textWidth(m.s,m.size,m.bold),x=m.align==='right'?m.x-w:m.x;
+      o+=`BT /${m.bold?'F2':'F1'} ${m.size} Tf ${hexRgb(m.color)} rg ${f(x)} ${f(QH-m.y)} Td (${winAnsi(m.s)}) Tj ET\n`;
+    }else if(m.t==='img'){
+      o+=`q ${f(m.w)} 0 0 ${f(m.h)} ${f(m.x)} ${f(QH-(m.y+m.h))} cm /Im1 Do Q\n`;
+    }
+  }
+  return o;
+}
+async function buildPdf(d){
+  const logo=await logoRaw(),pages=layoutQuote(d,true),chunks=[],offs=[];let len=0;
+  const push=b=>{chunks.push(b);len+=b.length;};
+  const s2b=s=>{const b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i)&255;return b;};
+  const obj=(n,head,stream)=>{
+    offs[n]=len;push(s2b(`${n} 0 obj\n`));
+    if(stream){push(s2b(`<< ${head} /Length ${stream.length} >>\nstream\n`));push(stream);push(s2b('\nendstream\nendobj\n'));}
+    else push(s2b(`${head}\nendobj\n`));
+  };
+  const N=6+2*pages.length;
+  push(s2b('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'));
+  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2,`<< /Type /Pages /Kids [${pages.map((_,k)=>`${7+2*k} 0 R`).join(' ')}] /Count ${pages.length} >>`);
+  obj(3,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  obj(4,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  obj(5,`/Type /XObject /Subtype /Image /Width ${logo.w} /Height ${logo.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /SMask 6 0 R`,logo.rgb);
+  obj(6,`/Type /XObject /Subtype /Image /Width ${logo.w} /Height ${logo.h} /ColorSpace /DeviceGray /BitsPerComponent 8`,logo.a);
+  pages.forEach((pg,k)=>{
+    obj(7+2*k,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${QW} ${QH}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> /XObject << /Im1 5 0 R >> >> /Contents ${8+2*k} 0 R >>`);
+    obj(8+2*k,'',s2b(pdfPageContent(pg)));
+  });
+  const xr=len;let x=`xref\n0 ${N+1}\n0000000000 65535 f \n`;
+  for(let n=1;n<=N;n++)x+=String(offs[n]).padStart(10,'0')+' 00000 n \n';
+  push(s2b(x+`trailer\n<< /Size ${N+1} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`));
+  return new Blob(chunks,{type:'application/pdf'});
+}
+
+/* ---------- Planilha (.xlsx escrita manualmente) ---------- */
+const CRC_T=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC_T[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+function zipStore(files){
+  const u16=n=>[n&255,(n>>8)&255],u32=n=>[n&255,(n>>8)&255,(n>>16)&255,(n>>>24)&255],enc=new TextEncoder();
+  const parts=[],cen=[];let off=0;
+  for(const f of files){
+    const nm=enc.encode(f.name),crc=crc32(f.data),sz=f.data.length;
+    const lh=new Uint8Array([0x50,0x4b,3,4,...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(sz),...u32(sz),...u16(nm.length),...u16(0)]);
+    parts.push(lh,nm,f.data);
+    cen.push(new Uint8Array([0x50,0x4b,1,2,...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(sz),...u32(sz),...u16(nm.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nm);
+    off+=lh.length+nm.length+sz;
+  }
+  const cdSize=cen.reduce((s,b)=>s+b.length,0);
+  return new Blob([...parts,...cen,new Uint8Array([0x50,0x4b,5,6,...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cdSize),...u32(off),...u16(0)])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function buildXlsx(d){
+  const enc=new TextEncoder(),esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const COLS=['A','B','C','D','E','F','G','H','I'];
+  const str=(r,t,s)=>`<c r="${r}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${esc(plain(t))}</t></is></c>`;
+  const num=(r,v,s)=>`<c r="${r}" s="${s}"><v>${v}</v></c>`;
+  const blank=(r,s)=>`<c r="${r}" s="${s}"/>`;
+  const row=(n,cells,h)=>`<row r="${n}"${h?` ht="${h}" customHeight="1"`:''}>${cells.join('')}</row>`;
+  const band=(n,text,s,h)=>row(n,[str(`A${n}`,text,s),...COLS.slice(1).map(c=>blank(`${c}${n}`,s))],h);
+  const rows=[],merges=[];
+  rows.push(band(1,'OLYMPO ESTAMPARIA',1,36));merges.push('A1:I1');
+  rows.push(band(2,`Orçamento · ${d.date}`,2,22));merges.push('A2:I2');
+  rows.push(row(3,[],10));
+  const heads=['Estampa','Nome da estampa','Peças','Cores','Tinta usada','Tamanho','Local da estampa','Valor unitário','Valor total da estampa'];
+  rows.push(row(4,heads.map((h,i)=>str(`${COLS[i]}4`,h,3)),30));
+  let r=5;const first=r;
+  d.items.forEach((it,i)=>{
+    const z=i%2===1,tx=z?8:4,ct=z?9:5,mo=z?10:6;
+    rows.push(row(r,[str(`A${r}`,String(i+1).padStart(2,'0'),ct),str(`B${r}`,it.name,tx),num(`C${r}`,it.qty,ct),num(`D${r}`,it.colors,ct),str(`E${r}`,it.ink,tx),str(`F${r}`,it.size,tx),str(`G${r}`,it.place||'—',tx),num(`H${r}`,it.unit.toFixed(2),mo),num(`I${r}`,it.total.toFixed(2),mo)],22));r++;
+  });
+  const last=r-1;
+  if(d.items.length>1){
+    rows.push(row(r,[str(`A${r}`,'VALOR TOTAL DO CONJUNTO',11),...COLS.slice(1,8).map(c=>blank(`${c}${r}`,11)),`<c r="I${r}" s="12"><f>SUM(I${first}:I${last})</f><v>${d.total.toFixed(2)}</v></c>`],28));
+    merges.push(`A${r}:H${r}`);r++;
+  }
+  rows.push(row(r,[],10));r++;
+  rows.push(row(r,[str(`A${r}`,`Orçamento válido apenas para o dia de hoje (${d.date}).`,13),...COLS.slice(1).map(c=>blank(`${c}${r}`,13))],20));merges.push(`A${r}:I${r}`);
+  const widths=[10,32,10,10,18,18,24,17,24];
+  const sheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView showGridLines="0" workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols>${widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${rows.join('')}</sheetData><mergeCells count="${merges.length}">${merges.map(m=>`<mergeCell ref="${m}"/>`).join('')}</mergeCells><pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`;
+  const bd='<border><left/><right/><top/><bottom style="thin"><color rgb="FFD9D9D9"/></bottom><diagonal/></border>';
+  const xf=(font,fill,border,h,numFmt)=>`<xf numFmtId="${numFmt||0}" fontId="${font}" fillId="${fill}" borderId="${border}" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"${numFmt?' applyNumberFormat="1"':''}><alignment horizontal="${h}" vertical="center"/></xf>`;
+  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="&quot;R$&quot;\\ #,##0.00"/></numFmts><fonts count="7"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="20"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><sz val="11"/><color rgb="FF1A1A1A"/><name val="Calibri"/></font><font><i/><sz val="10"/><color rgb="FFBFBFBF"/><name val="Calibri"/></font><font><b/><sz val="12"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><i/><sz val="10"/><color rgb="FF404040"/><name val="Calibri"/></font></fonts><fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF080808"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF2F2F2"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F1F1F"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>${bd}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="14">${[
+    xf(0,0,0,'left'),xf(2,2,0,'left'),xf(4,2,0,'left'),xf(1,2,0,'center'),
+    xf(3,0,1,'left'),xf(3,0,1,'center'),xf(3,0,1,'right',164),xf(3,0,1,'right'),
+    xf(3,3,1,'left'),xf(3,3,1,'center'),xf(3,3,1,'right',164),
+    xf(1,2,0,'right'),xf(5,2,0,'right',164),xf(6,0,0,'left')
+  ].join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  const files=[
+    ['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+    ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+    ['xl/workbook.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Orçamento" sheetId="1" r:id="rId1"/></sheets></workbook>'],
+    ['xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+    ['xl/styles.xml',styles],['xl/worksheets/sheet1.xml',sheet]
+  ].map(([name,text])=>({name,data:enc.encode(text)}));
+  return zipStore(files);
+}
+
+/* ---------- Botões ---------- */
+function saveBlob(blob,name){
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+async function copyText(text){
+  try{await navigator.clipboard.writeText(text);return true;}catch{}
+  try{const t=document.createElement('textarea');t.value=text;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();return ok;}catch{return false;}
+}
+function bindExport(id,label,make){
+  const b=document.getElementById(id);
+  b.addEventListener('click',async()=>{
+    const err=document.getElementById('errorMessage');err.textContent='';
+    const d=snapshot();
+    if(!d){err.textContent='Adicione ao menos uma estampa para gerar o orçamento.';return;}
+    const old=b.textContent;b.textContent='Gerando…';b.disabled=true;
+    try{await make(d);b.textContent='Salvo!';}
+    catch(e){console.error(e);err.textContent=`Não foi possível gerar ${label}. Tente novamente.`;b.textContent=old;b.disabled=false;return;}
+    setTimeout(()=>{b.textContent=old;b.disabled=false;},1600);
+  });
+}
+bindExport('savePdf','o PDF',async d=>saveBlob(await buildPdf(d),fileBase()+'.pdf'));
+bindExport('savePng','a imagem',async d=>saveBlob(await buildPng(d),fileBase()+'.png'));
+bindExport('saveXlsx','a planilha',async d=>saveBlob(buildXlsx(d),fileBase()+'.xlsx'));
+bindExport('saveTxt','o texto',async d=>saveBlob(new Blob([buildQuoteText(d)],{type:'text/plain;charset=utf-8'}),fileBase()+'.txt'));
+document.getElementById('copyQuote').addEventListener('click',async()=>{
+  const b=document.getElementById('copyQuote'),err=document.getElementById('errorMessage'),d=snapshot();
+  err.textContent='';
+  if(!d){err.textContent='Adicione ao menos uma estampa para gerar o orçamento.';return;}
+  if(await copyText(buildQuoteText(d))){b.textContent='Orçamento copiado!';setTimeout(()=>b.textContent='Copiar orçamento',1600);}
+  else err.textContent='Não foi possível copiar automaticamente. Use “Salvar texto”.';
+});
+
+document.getElementById('addPrint').addEventListener('click',addPrint);
+document.getElementById('quantity').addEventListener('input',calculate);
+document.getElementById('printList').addEventListener('input',e=>{
+  const el=e.target;if(!el.dataset.id||!el.dataset.key)return;
+  updatePrint(Number(el.dataset.id),el.dataset.key,el.value);
+});
+document.getElementById('printList').addEventListener('change',e=>{
+  const el=e.target;if(!el.dataset.id||!el.dataset.key)return;
+  updatePrint(Number(el.dataset.id),el.dataset.key,el.value);
+});
+document.getElementById('printList').addEventListener('click',e=>{
+  const btn=e.target.closest('button[data-action]');if(!btn)return;
+  const id=Number(btn.dataset.id),action=btn.dataset.action;
+  if(action==='delete'){prints=prints.filter(p=>p.id!==id);render();}
+  if(action==='reset'){const p=prints.find(p=>p.id===id);if(p){p.width=0;p.height=0;render();}}
+});
+addPrint();
+</script>
+</body>
+</html>
