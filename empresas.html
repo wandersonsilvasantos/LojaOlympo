@@ -1,78 +1,505 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
-<meta name="robots" content="noindex,nofollow,noarchive"><title>OLYMPO | Orçamento para empresas</title>
-<style>
-:root{--bg:#080808;--panel:#111;--panel2:#171717;--line:#303030;--text:#f5f5f5;--muted:#999;--accent:#fff;--silver:#c9c9c9;--green:#f5f5f5;--danger:#ff9b9b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
-.wrap{width:min(900px,calc(100% - 32px));margin:34px auto 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:34px;padding-bottom:20px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:15px}.brand img{display:block;width:170px;height:auto;max-height:72px;object-fit:contain}.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;font-weight:700}.hero{margin-bottom:26px}.hero h1{font-size:clamp(29px,5vw,42px);line-height:1.05;letter-spacing:-.045em;margin:9px 0}.hero p{color:var(--muted);margin:0 0 24px}.panel,.print-card,.result{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:21px;margin-bottom:15px;box-shadow:0 12px 35px #0003}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.section-head h2,.print-title{font-size:15px;margin:0;font-weight:750;letter-spacing:.01em}.muted{color:var(--muted);font-size:12px}.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.field{min-width:0}.field label{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--silver);margin-bottom:8px;font-weight:650}.field input[type=number],.field input[type=text],.field select{width:100%;background:#080808;border:1px solid #383838;border-radius:8px;padding:11px 12px;color:var(--text);font:inherit;outline:none}.field input:focus,.field select:focus{border-color:#aaa;box-shadow:0 0 0 3px #ffffff12}input[type=range]{width:100%;accent-color:#eee;cursor:pointer}.range-line{display:flex;align-items:center;gap:12px}.range-line input{flex:1;min-width:0}.value-pill{min-width:66px;text-align:center;background:#242424;border:1px solid #444;border-radius:7px;padding:4px 8px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums}.btn{border:1px solid #4a4a4a;background:#1c1c1c;color:var(--text);border-radius:8px;padding:10px 14px;font:600 13px inherit;cursor:pointer;transition:.15s}.btn:hover{border-color:#aaa;background:#292929}.btn.primary{background:#f2f2f2;border:1px solid #f2f2f2;color:#080808;font-weight:800}.btn.primary:hover{background:#d7d7d7}.btn.danger{color:var(--danger);border-color:#633a3a;background:#211414}.btn.small{padding:7px 10px;font-size:11px}.print-list{display:grid;gap:13px}.print-card{margin:0;padding:17px;background:#0d0d0d}.print-card-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.print-number{color:#aaa;font-weight:800;font-size:10px;letter-spacing:.16em}.live-price{font-size:20px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}.print-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line)}.tag{display:inline-flex;padding:4px 8px;border-radius:5px;background:#202020;color:#ddd;font-size:10px;letter-spacing:.04em}.qty-row{display:flex;align-items:center;gap:12px}.qty-row input{max-width:190px}.result{position:sticky;bottom:12px;background:rgba(15,15,15,.97);backdrop-filter:blur(14px);border-color:#555}.result-grid{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}.total{font-size:clamp(32px,6vw,44px);line-height:1;color:#fff;font-weight:850;letter-spacing:-.05em;font-variant-numeric:tabular-nums}.unit{font-size:21px;font-weight:750;text-align:right;font-variant-numeric:tabular-nums}.note{font-size:11px;color:var(--muted);margin:13px 0 0}.error{color:var(--danger);font-size:12px;margin-top:8px;min-height:18px}.empty{padding:22px;text-align:center;border:1px dashed #444;border-radius:10px;color:var(--muted)}.footer{text-align:center;color:#777;font-size:10px;letter-spacing:.04em;margin-top:24px}.hidden{display:none!important}
-@media(max-width:620px){.wrap{width:min(100% - 20px,900px);margin:20px auto 38px}.panel,.result{padding:15px}.field-grid{grid-template-columns:1fr}.result-grid{grid-template-columns:1fr}.unit{text-align:left}.top{margin-bottom:25px}.brand img{width:145px}.print-card{padding:13px}.section-head{align-items:flex-start}}
-.export-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}.export-grid .btn{padding:8px 4px;font-size:12px;white-space:nowrap}.export-grid .btn:disabled{opacity:.6;cursor:wait}
-</style>
-</head>
-<body>
-<main class="wrap">
-  <header class="top">
-    <div class="brand"><img src="logo.png" alt="OLYMPO Estamparia"></div>
-    <div class="eyebrow">Estamparia<br>Orçamento</div>
-  </header>
-  <section class="hero">
-    <div class="eyebrow">Atendimento empresarial</div>
-    <h1>Orçamento para empresas</h1>
-    <p>Configure as estampas do seu pedido e consulte uma estimativa para produção em quantidade.</p>
-  </section>
-
-  <section class="panel">
-    <div class="section-head"><h2>Quantidade do pedido</h2></div>
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="#080808" name="theme-color"/>
+  <meta content="noindex,nofollow,noarchive" name="robots"/>
+  <title>
+   OLYMPO | Or&ccedil;amento para empresas
+  </title>
+  <style>
+   :root {
+  --bg:#080808;
+  --panel:#111;
+  --panel2:#171717;
+  --line:#303030;
+  --text:#f5f5f5;
+  --muted:#999;
+  --accent:#fff;
+  --silver:#c9c9c9;
+  --green:#f5f5f5;
+  --danger:#ff9b9b
+}
+* {
+  box-sizing:border-box
+}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif
+}
+.wrap {
+  width:min(900px,calc(100% - 32px));
+  margin:34px auto 60px
+}
+.top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  margin-bottom:34px;
+  padding-bottom:20px;
+  border-bottom:1px solid var(--line)
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:15px
+}
+.brand img {
+  display:block;
+  width:170px;
+  height:auto;
+  max-height:72px;
+  object-fit:contain
+}
+.eyebrow {
+  font-size:10px;
+  letter-spacing:.2em;
+  color:var(--muted);
+  text-transform:uppercase;
+  font-weight:700
+}
+.hero {
+  margin-bottom:26px
+}
+.hero h1 {
+  font-size:clamp(29px,5vw,42px);
+  line-height:1.05;
+  letter-spacing:-.045em;
+  margin:9px 0
+}
+.hero p {
+  color:var(--muted);
+  margin:0 0 24px
+}
+.panel,.print-card,.result {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:21px;
+  margin-bottom:15px;
+  box-shadow:0 12px 35px #0003
+}
+.section-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:15px
+}
+.section-head h2,.print-title {
+  font-size:15px;
+  margin:0;
+  font-weight:750;
+  letter-spacing:.01em
+}
+.muted {
+  color:var(--muted);
+  font-size:12px
+}
+.field-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:17px
+}
+.field {
+  min-width:0
+}
+.field label {
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  font-size:12px;
+  color:var(--silver);
+  margin-bottom:8px;
+  font-weight:650
+}
+.field input[type=number],.field input[type=text],.field select {
+  width:100%;
+  background:#080808;
+  border:1px solid #383838;
+  border-radius:8px;
+  padding:11px 12px;
+  color:var(--text);
+  font:inherit;
+  outline:none
+}
+.field input:focus,.field select:focus {
+  border-color:#aaa;
+  box-shadow:0 0 0 3px #ffffff12
+}
+input[type=range] {
+  width:100%;
+  accent-color:#eee;
+  cursor:pointer
+}
+.range-line {
+  display:flex;
+  align-items:center;
+  gap:12px
+}
+.range-line input {
+  flex:1;
+  min-width:0
+}
+.value-pill {
+  min-width:66px;
+  text-align:center;
+  background:#242424;
+  border:1px solid #444;
+  border-radius:7px;
+  padding:4px 8px;
+  font-weight:700;
+  color:#fff;
+  font-variant-numeric:tabular-nums
+}
+.btn {
+  border:1px solid #4a4a4a;
+  background:#1c1c1c;
+  color:var(--text);
+  border-radius:8px;
+  padding:10px 14px;
+  font:600 13px inherit;
+  cursor:pointer;
+  transition:.15s
+}
+.btn:hover {
+  border-color:#aaa;
+  background:#292929
+}
+.btn.primary {
+  background:#f2f2f2;
+  border:1px solid #f2f2f2;
+  color:#080808;
+  font-weight:800
+}
+.btn.primary:hover {
+  background:#d7d7d7
+}
+.btn.danger {
+  color:var(--danger);
+  border-color:#633a3a;
+  background:#211414
+}
+.btn.small {
+  padding:7px 10px;
+  font-size:11px
+}
+.print-list {
+  display:grid;
+  gap:13px
+}
+.print-card {
+  margin:0;
+  padding:17px;
+  background:#0d0d0d
+}
+.print-card-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:14px
+}
+.print-number {
+  color:#aaa;
+  font-weight:800;
+  font-size:10px;
+  letter-spacing:.16em
+}
+.live-price {
+  font-size:20px;
+  font-weight:800;
+  color:#fff;
+  font-variant-numeric:tabular-nums
+}
+.print-meta {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-top:12px;
+  padding-top:11px;
+  border-top:1px solid var(--line)
+}
+.tag {
+  display:inline-flex;
+  padding:4px 8px;
+  border-radius:5px;
+  background:#202020;
+  color:#ddd;
+  font-size:10px;
+  letter-spacing:.04em
+}
+.qty-row {
+  display:flex;
+  align-items:center;
+  gap:12px
+}
+.qty-row input {
+  max-width:190px
+}
+.result {
+  position:sticky;
+  bottom:12px;
+  background:rgba(15,15,15,.97);
+  backdrop-filter:blur(14px);
+  border-color:#555
+}
+.result-grid {
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:12px;
+  align-items:end
+}
+.total {
+  font-size:clamp(32px,6vw,44px);
+  line-height:1;
+  color:#fff;
+  font-weight:850;
+  letter-spacing:-.05em;
+  font-variant-numeric:tabular-nums
+}
+.unit {
+  font-size:21px;
+  font-weight:750;
+  text-align:right;
+  font-variant-numeric:tabular-nums
+}
+.note {
+  font-size:11px;
+  color:var(--muted);
+  margin:13px 0 0
+}
+.error {
+  color:var(--danger);
+  font-size:12px;
+  margin-top:8px;
+  min-height:18px
+}
+.empty {
+  padding:22px;
+  text-align:center;
+  border:1px dashed #444;
+  border-radius:10px;
+  color:var(--muted)
+}
+.footer {
+  text-align:center;
+  color:#777;
+  font-size:10px;
+  letter-spacing:.04em;
+  margin-top:24px
+}
+.hidden {
+  display:none!important
+}
+@media(max-width:620px) {
+  .wrap {
+    width:min(100% - 20px,900px);
+    margin:20px auto 38px
+  }
+  .panel,.result {
+    padding:15px
+  }
+  .field-grid {
+    grid-template-columns:1fr
+  }
+  .result-grid {
+    grid-template-columns:1fr
+  }
+  .unit {
+    text-align:left
+  }
+  .top {
+    margin-bottom:25px
+  }
+  .brand img {
+    width:145px
+  }
+  .print-card {
+    padding:13px
+  }
+  .section-head {
+    align-items:flex-start
+  }
+}
+.export-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+  margin-top:8px
+}
+.export-grid .btn {
+  padding:8px 4px;
+  font-size:12px;
+  white-space:nowrap
+}
+.export-grid .btn:disabled {
+  opacity:.6;
+  cursor:wait
+}
+  </style>
+ </head>
+ <body>
+  <main class="wrap">
+   <header class="top">
+    <div class="brand">
+     <img alt="OLYMPO Estamparia" src="logo.png"/>
+    </div>
+    <div class="eyebrow">
+     Estamparia
+     <br/>
+     Or&ccedil;amento
+    </div>
+   </header>
+   <section class="hero">
+    <div class="eyebrow">
+     Atendimento empresarial
+    </div>
+    <h1>
+     Or&ccedil;amento para empresas
+    </h1>
+    <p>
+     Configure as estampas do seu pedido e consulte uma estimativa para produ&ccedil;&atilde;o em quantidade.
+    </p>
+   </section>
+   <section class="panel">
+    <div class="section-head">
+     <h2>
+      Quantidade do pedido
+     </h2>
+    </div>
     <div class="field">
-      <label for="quantity">Quantidade de peças</label>
-      <input id="quantity" type="number" min="1" step="1" value="100">
-      <div class="muted" id="quantityHint">Informe o número de peças do pedido.</div>
+     <label for="quantity">
+      Quantidade de pe&ccedil;as
+     </label>
+     <input id="quantity" min="1" step="1" type="number" value="100"/>
+     <div class="muted" id="quantityHint">
+      Informe o n&uacute;mero de pe&ccedil;as do pedido.
+     </div>
     </div>
-  </section>
-
-  <section class="panel">
-    <div class="section-head"><h2>Estampas do pedido</h2><button class="btn primary" id="addPrint">＋ Adicionar estampa</button></div>
-    <div class="print-list" id="printList"></div>
-    <p class="note">Adicione cada estampa e informe suas dimensões, cores e tipo de tinta.</p>
-    <datalist id="placeOptions"><option value="Peito"><option value="Peito esquerdo"><option value="Peito direito"><option value="Costas"><option value="Manga esquerda"><option value="Manga direita"><option value="Barra"><option value="Gola / nuca"></datalist>
-  </section>
-
-  <section class="result" aria-live="polite">
-    <div class="eyebrow">Orçamento estimado</div>
+   </section>
+   <section class="panel">
+    <div class="section-head">
+     <h2>
+      Estampas do pedido
+     </h2>
+     <button class="btn primary" id="addPrint">
+      ＋ Adicionar estampa
+     </button>
+    </div>
+    <div class="print-list" id="printList">
+    </div>
+    <p class="note">
+     Adicione cada estampa e informe suas dimens&otilde;es, cores e tipo de tinta.
+    </p>
+    <datalist id="placeOptions">
+     <option value="Peito">
+      <option value="Peito esquerdo">
+       <option value="Peito direito">
+        <option value="Costas">
+         <option value="Manga esquerda">
+          <option value="Manga direita">
+           <option value="Barra">
+            <option value="Gola / nuca">
+            </option>
+           </option>
+          </option>
+         </option>
+        </option>
+       </option>
+      </option>
+     </option>
+    </datalist>
+   </section>
+   <section aria-live="polite" class="result">
+    <div class="eyebrow">
+     Or&ccedil;amento estimado
+    </div>
     <div class="result-grid">
-      <div><div class="total" id="grandTotal">R$ 0,00</div><div class="muted" id="quantityResult">em 100 peças</div></div>
-      <div><div class="eyebrow">Por peça</div><div class="unit" id="unitPrice">R$ 0,00</div></div>
+     <div>
+      <div class="total" id="grandTotal">
+       R$ 0,00
+      </div>
+      <div class="muted" id="quantityResult">
+       em 100 pe&ccedil;as
+      </div>
+     </div>
+     <div>
+      <div class="eyebrow">
+       Por pe&ccedil;a
+      </div>
+      <div class="unit" id="unitPrice">
+       R$ 0,00
+      </div>
+     </div>
     </div>
-
-    <div class="error" id="errorMessage"></div>
-    <button class="btn primary" id="copyQuote" style="width:100%;margin-top:14px">Copiar orçamento</button>
+    <div class="error" id="errorMessage">
+    </div>
+    <button class="btn primary" id="copyQuote" style="width:100%;margin-top:14px">
+     Copiar or&ccedil;amento
+    </button>
     <div class="export-grid">
-      <button class="btn" id="savePdf" title="Salvar orçamento em PDF" aria-label="Salvar orçamento em PDF">↓ PDF</button>
-      <button class="btn" id="savePng" title="Salvar orçamento como imagem PNG" aria-label="Salvar orçamento como imagem PNG">↓ Imagem</button>
-      <button class="btn" id="saveXlsx" title="Salvar orçamento em planilha" aria-label="Salvar orçamento em planilha">↓ Planilha</button>
-      <button class="btn" id="saveTxt" title="Salvar orçamento em texto" aria-label="Salvar orçamento em texto">↓ Texto</button>
+     <button aria-label="Salvar or&ccedil;amento em PDF" class="btn" id="savePdf" title="Salvar or&ccedil;amento em PDF">
+      &darr; PDF
+     </button>
+     <button aria-label="Salvar or&ccedil;amento como imagem PNG" class="btn" id="savePng" title="Salvar or&ccedil;amento como imagem PNG">
+      &darr; Imagem
+     </button>
+     <button aria-label="Salvar or&ccedil;amento em planilha" class="btn" id="saveXlsx" title="Salvar or&ccedil;amento em planilha">
+      &darr; Planilha
+     </button>
+     <button aria-label="Salvar or&ccedil;amento em texto" class="btn" id="saveTxt" title="Salvar or&ccedil;amento em texto">
+      &darr; Texto
+     </button>
     </div>
-  </section>
-  <div class="footer">OLYMPO ESTAMPARIA · Área de orçamento empresarial · Valores estimados, sujeitos à confirmação.</div>
-</main>
-<script>
-/*
+   </section>
+   <div class="footer">
+    OLYMPO ESTAMPARIA &middot; &Aacute;rea de or&ccedil;amento empresarial &middot; Valores estimados, sujeitos &agrave; confirma&ccedil;&atilde;o.
+   </div>
+  </main>
+  <script>
+   /*
   PARÂMETROS INTERNOS — ajuste aqui antes de publicar.
   O código-fonte de um site estático é público; não inclua senhas ou dados confidenciais.
 */
 const CONFIG = {
   dailyScreens: 5,
-  recurringMonthly: { water: 110, electricity: 110, oil: 10, bleach: 4 },
+  recurringMonthly: {
+    water: 110,
+    electricity: 110,
+    oil: 10,
+    bleach: 4
+  }
+  ,
   monthlyDays: 30,
-  emulsion: { price: 77, screens: 35 },
-  paper: { packPrice: 50, sheetsPerPack: 250, averageSheetsPerScreen: 1.25 },
-  degreaser: { price: 30, screens: 100 },
+  emulsion: {
+    price: 77,
+    screens: 35
+  }
+  ,
+  paper: {
+    packPrice: 50,
+    sheetsPerPack: 250,
+    averageSheetsPerScreen: 1.25
+  }
+  ,
+  degreaser: {
+    price: 30,
+    screens: 100
+  }
+  ,
   // Adicional por peça e por estampa; não recebe desconto de combinação/volume.
-  inkSurcharge: { water: 0, plastisol: 0.50, highRelief: 1.00 },
+  inkSurcharge: {
+    water: 0,
+    plastisol: 0.50,
+    highRelief: 1.00
+  }
+  ,
   // Adicional por cor extra, por peça e por estampa (a 1ª cor já está incluída no preço da estampa).
   // Somado ao adicional de tinta; não recebe desconto de combinação/volume.
   extraColorSurcharge: 0.50,
@@ -87,80 +514,109 @@ const CONFIG = {
   largePrintFloor: 4.50,
   largePrintCeiling: 5.00,
   // Desconto de preparação aplicado somente às telas adicionais.
-  screenDiscountByCount: { 2: 0.10, 3: 0.06, 4: 0.04, 5: 0.04, 6: 0.04 },
+  screenDiscountByCount: {
+    2: 0.10,
+    3: 0.06,
+    4: 0.04,
+    5: 0.04,
+    6: 0.04
+  }
+  ,
   // Descontos por volume: aplicados ao valor-base das estampas, nunca à preparação de telas.
   // Faixa atingida, sem interpolação. Item: [quantidade mínima, desconto].
-  quantityDiscounts: [
-    [1,0],[10,0],[25,.01],[50,.02],[100,.03],[250,.05],
-    [500,.07],[1000,.09],[3000,.12],[8000,.15]
-  ],
+  quantityDiscounts: [ [1,0],[10,0],[25,.01],[50,.02],[100,.03],[250,.05], [500,.07],[1000,.09],[3000,.12],[8000,.15] ],
   // Desconto individual de combinação por categoria.
-  comboDiscount: { small: 1/3, medium: .20, large: .20 }
-};
-
-const money = n => new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Number.isFinite(n)?n:0);
+  comboDiscount: {
+    small: 1/3,
+    medium: .20,
+    large: .20
+  }
+}
+;
+const money = n => new Intl.NumberFormat('pt-BR', {
+  style:'currency',currency:'BRL'
+}
+).format(Number.isFinite(n)?n:0);
 const clamp = (n,min,max)=>Math.min(max,Math.max(min,n));
 const screenBaseCost = () => {
   const recurringDaily = Object.values(CONFIG.recurringMonthly).reduce((a,b)=>a+b,0)/CONFIG.monthlyDays;
-  const materials = CONFIG.emulsion.price/CONFIG.emulsion.screens
-    + CONFIG.paper.packPrice/CONFIG.paper.sheetsPerPack*CONFIG.paper.averageSheetsPerScreen
-    + CONFIG.degreaser.price/CONFIG.degreaser.screens;
+  const materials = CONFIG.emulsion.price/CONFIG.emulsion.screens + CONFIG.paper.packPrice/CONFIG.paper.sheetsPerPack*CONFIG.paper.averageSheetsPerScreen + CONFIG.degreaser.price/CONFIG.degreaser.screens;
   return materials + recurringDaily/CONFIG.dailyScreens;
-};
-function isLarge(w,h){ return (w<=19 && h>29) || (w>=20 && h>19); }
-function category(w,h){
+}
+;
+function isLarge(w,h) {
+  return (w<=19 && h>29) || (w>=20 && h>19);
+}
+function category(w,h) {
   if(isLarge(w,h)) return 'large';
   const d=Math.max(w,h);
   if(d<=10) return 'small';
   return 'medium';
 }
-function interpolatePrice(d){
+function interpolatePrice(d) {
   const a=CONFIG.priceAnchors;
   if(d<=a[0][0]) return a[0][1];
-  for(let i=1;i<a.length;i++){
-    if(d<=a[i][0]){
-      const [x0,y0]=a[i-1], [x1,y1]=a[i];
+  for(let i=1;i<a.length;i++) {
+    if(d<=a[i][0]) {
+      const [x0,y0]=a[i-1],
+      [x1,y1]=a[i];
       return y0+(d-x0)*(y1-y0)/(x1-x0);
     }
   }
   return a[a.length-1][1];
 }
-function basePrintPrice(w,h){
+function basePrintPrice(w,h) {
   const d=Math.max(w,h);
   let value=interpolatePrice(d);
   if(isLarge(w,h)) value=clamp(Math.max(value,CONFIG.largePrintFloor),CONFIG.largePrintFloor,CONFIG.largePrintCeiling);
   return value;
 }
-function inkExtra(ink){ return CONFIG.inkSurcharge[ink]||0; }
-function colorExtra(colors){ return Math.max(0,(Math.floor(Number(colors))||1)-1)*CONFIG.extraColorSurcharge; }
-function smallOrderFee(q){
-  for(const [maxQty,fee] of CONFIG.smallOrderFee){ if(q<=maxQty) return fee; }
+function inkExtra(ink) {
+  return CONFIG.inkSurcharge[ink]||0;
+}
+function colorExtra(colors) {
+  return Math.max(0,(Math.floor(Number(colors))||1)-1)*CONFIG.extraColorSurcharge;
+}
+function smallOrderFee(q) {
+  for(const [maxQty,fee] of CONFIG.smallOrderFee) {
+    if(q<=maxQty) return fee;
+  }
   return 0;
 }
-function setupAbsorbFrom(p){
+function setupAbsorbFrom(p) {
   // Preparação de telas: cobrada abaixo de 15 peças, para qualquer tinta e quantidade de cores.
   return CONFIG.setupAbsorbFromQuantity;
 }
-function printBase(w,h,ink,colors){ return basePrintPrice(w,h)+inkExtra(ink)+colorExtra(colors); }
-function quantityDiscount(q){
+function printBase(w,h,ink,colors) {
+  return basePrintPrice(w,h)+inkExtra(ink)+colorExtra(colors);
+}
+function quantityDiscount(q) {
   // Desconto da faixa atingida, sem interpolação entre faixas.
   let discount=0;
-  for(const [minQty,d] of CONFIG.quantityDiscounts){ if(q>=minQty) discount=d; }
+  for(const [minQty,d] of CONFIG.quantityDiscounts) {
+    if(q>=minQty) discount=d;
+  }
   return discount;
 }
-let prints=[], nextId=1, latestQuote='';
+let prints=[],
+nextId=1,
+latestQuote='';
 let latestData=null;
-function addPrint(){
-  prints.push({id:nextId++,name:'',place:'',width:5,height:5,colors:1,ink:'water'});
+function addPrint() {
+  prints.push({
+    id:nextId++,name:'',place:'',width:5,height:5,colors:1,ink:'water'
+  }
+  );
   render();
 }
-function render(){
+function render() {
   const list=document.getElementById('printList');
   list.innerHTML='';
-  if(!prints.length){list.innerHTML='<div class="empty">Nenhuma estampa adicionada. Clique em “Adicionar estampa” para começar.</div>';}
-  prints.forEach((p,index)=>{
-    const card=document.createElement('article');card.className='print-card';
-    card.innerHTML=`
+  if(!prints.length) {
+    list.innerHTML='<div class="empty">Nenhuma estampa adicionada. Clique em “Adicionar estampa” para começar.</div>';
+  }
+  prints.forEach((p,index)=> {
+    const card=document.createElement('article');card.className='print-card'; card.innerHTML=`
       <div class="print-card-top"><div><div class="print-number">ESTAMPA ${String(index+1).padStart(2,'0')}</div><div class="print-title">${escapeHtml(p.name.trim()||'Nova estampa')}</div></div><div class="live-price" id="price-${p.id}">${money(0)}</div></div>
       <div class="field-grid">
         <div class="field"><label>Nome da estampa <span class="muted">opcional</span></label><input type="text" data-id="${p.id}" data-key="name" maxlength="45" placeholder="Ex.: Peito, costas..." value="${escapeAttr(p.name)}"></div>
@@ -170,12 +626,13 @@ function render(){
         <div class="field"><label>Tipo de tinta</label><select data-id="${p.id}" data-key="ink"><option value="water" ${p.ink==='water'?'selected':''}>Base d'água</option><option value="plastisol" ${p.ink==='plastisol'?'selected':''}>Plastisol</option><option value="highRelief" ${p.ink==='highRelief'?'selected':''}>Alto relevo</option></select></div>
         <div class="field"><label>Local da estampa <span class="muted">opcional</span></label><input type="text" list="placeOptions" data-id="${p.id}" data-key="place" maxlength="40" placeholder="Ex.: Peito, costas, manga..." value="${escapeAttr(p.place||'')}"></div>
       </div>
-      <div class="print-meta"><span class="tag" id="class-${p.id}">Pequena</span><div><button class="btn small" data-action="reset" data-id="${p.id}">Resetar medidas</button> <button class="btn small danger" data-action="delete" data-id="${p.id}">Apagar</button></div></div>`;
-    list.appendChild(card);
-  });
+      <div class="print-meta"><span class="tag" id="class-${p.id}">Pequena</span><div><button class="btn small" data-action="reset" data-id="${p.id}">Resetar medidas</button> <button class="btn small danger" data-action="delete" data-id="${p.id}">Apagar</button></div></div>`; list.appendChild(card);
+  }
+  );
   calculate();
 }
-function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function escapeAttr(s){return escapeHtml(s);}
 function updatePrint(id,key,value){
   const p=prints.find(x=>x.id===id);if(!p)return;
@@ -455,23 +912,29 @@ function buildXlsx(d){
   const row=(n,cells,h)=>`<row r="${n}"${h?` ht="${h}" customHeight="1"`:''}>${cells.join('')}</row>`;
   const band=(n,text,s,h)=>row(n,[str(`A${n}`,text,s),...COLS.slice(1).map(c=>blank(`${c}${n}`,s))],h);
   const rows=[],merges=[];
-  rows.push(band(1,'OLYMPO ESTAMPARIA',1,36));merges.push('A1:I1');
-  rows.push(band(2,`Orçamento · ${d.date}`,2,22));merges.push('A2:I2');
+  rows.push(band(1,'OLYMPO ESTAMPARIA',1,36));
+  merges.push('A1:I1');
+  rows.push(band(2,`Orçamento · ${d.date}`,2,22));
+  merges.push('A2:I2');
   rows.push(row(3,[],10));
   const heads=['Estampa','Nome da estampa','Peças','Cores','Tinta usada','Tamanho','Local da estampa','Valor unitário','Valor total da estampa'];
   rows.push(row(4,heads.map((h,i)=>str(`${COLS[i]}4`,h,3)),30));
-  let r=5;const first=r;
-  d.items.forEach((it,i)=>{
-    const z=i%2===1,tx=z?8:4,ct=z?9:5,mo=z?10:6;
-    rows.push(row(r,[str(`A${r}`,String(i+1).padStart(2,'0'),ct),str(`B${r}`,it.name,tx),num(`C${r}`,it.qty,ct),num(`D${r}`,it.colors,ct),str(`E${r}`,it.ink,tx),str(`F${r}`,it.size,tx),str(`G${r}`,it.place||'—',tx),num(`H${r}`,it.unit.toFixed(2),mo),num(`I${r}`,it.total.toFixed(2),mo)],22));r++;
-  });
-  const last=r-1;
-  if(d.items.length>1){
-    rows.push(row(r,[str(`A${r}`,'VALOR TOTAL DO CONJUNTO',11),...COLS.slice(1,8).map(c=>blank(`${c}${r}`,11)),`<c r="I${r}" s="12"><f>SUM(I${first}:I${last})</f><v>${d.total.toFixed(2)}</v></c>`],28));
-    merges.push(`A${r}:H${r}`);r++;
+  let r=5;
+  const first=r;
+  d.items.forEach((it,i)=> {
+    const z=i%2===1,tx=z?8:4,ct=z?9:5,mo=z?10:6; rows.push(row(r,[str(`A${r}`,String(i+1).padStart(2,'0'),ct),str(`B${r}`,it.name,tx),num(`C${r}`,it.qty,ct),num(`D${r}`,it.colors,ct),str(`E${r}`,it.ink,tx),str(`F${r}`,it.size,tx),str(`G${r}`,it.place||'—',tx),num(`H${r}`,it.unit.toFixed(2),mo),num(`I${r}`,it.total.toFixed(2),mo)],22));r++;
   }
-  rows.push(row(r,[],10));r++;
-  rows.push(row(r,[str(`A${r}`,`Orçamento válido apenas para o dia de hoje (${d.date}).`,13),...COLS.slice(1).map(c=>blank(`${c}${r}`,13))],20));merges.push(`A${r}:I${r}`);
+  );
+  const last=r-1;
+  if(d.items.length>1) {
+    rows.push(row(r,[str(`A${r}`,'VALOR TOTAL DO CONJUNTO',11),...COLS.slice(1,8).map(c=>blank(`${c}${r}`,11)),`<c r="I${r}" s="12"><f>SUM(I${first}:I${last})</f><v>${d.total.toFixed(2)}</v></c>`],28));
+    merges.push(`A${r}:H${r}`);
+    r++;
+  }
+  rows.push(row(r,[],10));
+  r++;
+  rows.push(row(r,[str(`A${r}`,`Orçamento válido apenas para o dia de hoje (${d.date}).`,13),...COLS.slice(1).map(c=>blank(`${c}${r}`,13))],20));
+  merges.push(`A${r}:I${r}`);
   const widths=[10,32,10,10,18,18,24,17,24];
   const sheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView showGridLines="0" workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols>${widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${rows.join('')}</sheetData><mergeCells count="${merges.length}">${merges.map(m=>`<mergeCell ref="${m}"/>`).join('')}</mergeCells><pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`;
   const bd='<border><left/><right/><top/><bottom style="thin"><color rgb="FFD9D9D9"/></bottom><diagonal/></border>';
@@ -482,66 +945,102 @@ function buildXlsx(d){
     xf(3,3,1,'left'),xf(3,3,1,'center'),xf(3,3,1,'right',164),
     xf(1,2,0,'right'),xf(5,2,0,'right',164),xf(6,0,0,'left')
   ].join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
-  const files=[
-    ['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
-    ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
-    ['xl/workbook.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Orçamento" sheetId="1" r:id="rId1"/></sheets></workbook>'],
-    ['xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
-    ['xl/styles.xml',styles],['xl/worksheets/sheet1.xml',sheet]
-  ].map(([name,text])=>({name,data:enc.encode(text)}));
+  const files=[ ['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'], ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'], ['xl/workbook.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Orçamento" sheetId="1" r:id="rId1"/></sheets></workbook>'], ['xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'], ['xl/styles.xml',styles],['xl/worksheets/sheet1.xml',sheet] ].map(([name,text])=>({
+    name,data:enc.encode(text)
+  }
+  ));
   return zipStore(files);
 }
-
 /* ---------- Botões ---------- */
-function saveBlob(blob,name){
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+function saveBlob(blob,name) {
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 }
-async function copyText(text){
-  try{await navigator.clipboard.writeText(text);return true;}catch{}
-  try{const t=document.createElement('textarea');t.value=text;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();return ok;}catch{return false;}
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  }
+  catch {
+  }
+  try {
+    const t=document.createElement('textarea');
+    t.value=text;
+    t.style.cssText='position:fixed;opacity:0';
+    document.body.appendChild(t);
+    t.select();
+    const ok=document.execCommand('copy');
+    t.remove();
+    return ok;
+  }
+  catch {
+    return false;
+  }
 }
-function bindExport(id,label,make){
+function bindExport(id,label,make) {
   const b=document.getElementById(id);
-  b.addEventListener('click',async()=>{
-    const err=document.getElementById('errorMessage');err.textContent='';
-    const d=snapshot();
-    if(!d){err.textContent='Adicione ao menos uma estampa para gerar o orçamento.';return;}
-    const old=b.textContent;b.textContent='Gerando…';b.disabled=true;
-    try{await make(d);b.textContent='Salvo!';}
-    catch(e){console.error(e);err.textContent=`Não foi possível gerar ${label}. Tente novamente.`;b.textContent=old;b.disabled=false;return;}
-    setTimeout(()=>{b.textContent=old;b.disabled=false;},1600);
-  });
+  b.addEventListener('click',async()=> {
+    const err=document.getElementById('errorMessage');err.textContent=''; const d=snapshot(); if(!d) {
+      err.textContent='Adicione ao menos uma estampa para gerar o orçamento.';return;
+    }
+    const old=b.textContent;b.textContent='Gerando…';b.disabled=true; try {
+      await make(d);b.textContent='Salvo!';
+    }
+    catch(e) {
+      console.error(e);err.textContent=`Não foi possível gerar ${label}. Tente novamente.`;b.textContent=old;b.disabled=false;return;
+    }
+    setTimeout(()=> {
+      b.textContent=old;b.disabled=false;
+    }
+    ,1600);
+  }
+  );
 }
 bindExport('savePdf','o PDF',async d=>saveBlob(await buildPdf(d),fileBase()+'.pdf'));
 bindExport('savePng','a imagem',async d=>saveBlob(await buildPng(d),fileBase()+'.png'));
 bindExport('saveXlsx','a planilha',async d=>saveBlob(buildXlsx(d),fileBase()+'.xlsx'));
-bindExport('saveTxt','o texto',async d=>saveBlob(new Blob([buildQuoteText(d)],{type:'text/plain;charset=utf-8'}),fileBase()+'.txt'));
-document.getElementById('copyQuote').addEventListener('click',async()=>{
-  const b=document.getElementById('copyQuote'),err=document.getElementById('errorMessage'),d=snapshot();
-  err.textContent='';
-  if(!d){err.textContent='Adicione ao menos uma estampa para gerar o orçamento.';return;}
-  if(await copyText(buildQuoteText(d))){b.textContent='Orçamento copiado!';setTimeout(()=>b.textContent='Copiar orçamento',1600);}
+bindExport('saveTxt','o texto',async d=>saveBlob(new Blob([buildQuoteText(d)], {
+  type:'text/plain;charset=utf-8'
+}
+),fileBase()+'.txt'));
+document.getElementById('copyQuote').addEventListener('click',async()=> {
+  const b=document.getElementById('copyQuote'),err=document.getElementById('errorMessage'),d=snapshot(); err.textContent=''; if(!d) {
+    err.textContent='Adicione ao menos uma estampa para gerar o orçamento.';return;
+  }
+  if(await copyText(buildQuoteText(d))) {
+    b.textContent='Orçamento copiado!';setTimeout(()=>b.textContent='Copiar orçamento',1600);
+  }
   else err.textContent='Não foi possível copiar automaticamente. Use “Salvar texto”.';
-});
-
+}
+);
 document.getElementById('addPrint').addEventListener('click',addPrint);
 document.getElementById('quantity').addEventListener('input',calculate);
-document.getElementById('printList').addEventListener('input',e=>{
-  const el=e.target;if(!el.dataset.id||!el.dataset.key)return;
-  updatePrint(Number(el.dataset.id),el.dataset.key,el.value);
-});
-document.getElementById('printList').addEventListener('change',e=>{
-  const el=e.target;if(!el.dataset.id||!el.dataset.key)return;
-  updatePrint(Number(el.dataset.id),el.dataset.key,el.value);
-});
-document.getElementById('printList').addEventListener('click',e=>{
-  const btn=e.target.closest('button[data-action]');if(!btn)return;
-  const id=Number(btn.dataset.id),action=btn.dataset.action;
-  if(action==='delete'){prints=prints.filter(p=>p.id!==id);render();}
-  if(action==='reset'){const p=prints.find(p=>p.id===id);if(p){p.width=0;p.height=0;render();}}
-});
+document.getElementById('printList').addEventListener('input',e=> {
+  const el=e.target;if(!el.dataset.id||!el.dataset.key)return; updatePrint(Number(el.dataset.id),el.dataset.key,el.value);
+}
+);
+document.getElementById('printList').addEventListener('change',e=> {
+  const el=e.target;if(!el.dataset.id||!el.dataset.key)return; updatePrint(Number(el.dataset.id),el.dataset.key,el.value);
+}
+);
+document.getElementById('printList').addEventListener('click',e=> {
+  const btn=e.target.closest('button[data-action]');if(!btn)return; const id=Number(btn.dataset.id),action=btn.dataset.action; if(action==='delete') {
+    prints=prints.filter(p=>p.id!==id);render();
+  }
+  if(action==='reset') {
+    const p=prints.find(p=>p.id===id);if(p) {
+      p.width=0;p.height=0;render();
+    }
+  }
+}
+);
 addPrint();
-</script>
-</body>
+  </script>
+ </body>
 </html>
+
